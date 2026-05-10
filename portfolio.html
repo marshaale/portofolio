@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>marshaale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#faf9f7;--bg2:#f2f0ec;--bg3:#e8e5df;
+  --text:#18181b;--text2:#52525b;--text3:#a1a1aa;
+  --border:#e4e2dc;--border2:#d4d1ca;
+  --accent:#18181b;--accent-inv:#faf9f7;
+  --card:#ffffff;
+  --green:#22c55e;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Geist',system-ui,sans-serif;
+  --mono:'Geist Mono',monospace;
+}
+.dark{
+  --bg:#0f0f0e;--bg2:#171715;--bg3:#1e1e1b;
+  --text:#f0ede8;--text2:#9ca3af;--text3:#4b5563;
+  --border:#262622;--border2:#333330;
+  --accent:#f0ede8;--accent-inv:#0f0f0e;
+  --card:#141412;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;transition:background .25s,color .25s;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:54px;transition:background .25s,border-color .25s}
+.nav-logo{font-family:var(--mono);font-size:14px;letter-spacing:-0.01em;color:var(--text)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.theme-btn{background:none;border:1px solid var(--border2);border-radius:5px;padding:4px 12px;font-size:11px;font-family:var(--mono);color:var(--text3);cursor:pointer;transition:all .2s;letter-spacing:.04em;text-transform:uppercase}
+.theme-btn:hover{color:var(--text);border-color:var(--text3)}
+
+main{max-width:700px;margin:0 auto;padding:0 2.5rem}
+
+/* Hero */
+.hero{padding-top:9rem;padding-bottom:4rem;border-bottom:1px solid var(--border)}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--text3)}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,9vw,5.5rem);font-weight:400;line-height:1.02;letter-spacing:-0.02em;margin-bottom:.75rem}
+.hero h1 em{font-style:italic;color:var(--text3)}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.1rem,3vw,1.4rem);font-style:italic;color:var(--text3);margin-bottom:2rem;font-weight:400}
+.hero-bio{font-size:15px;color:var(--text2);max-width:500px;line-height:1.8;margin-bottom:2.5rem;font-weight:300}
+.hero-cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;font-size:12px;font-family:var(--sans);letter-spacing:.02em;border-radius:8px;border:1px solid var(--border2);color:var(--text2);background:var(--bg);transition:all .18s;cursor:pointer;font-weight:400}
+.btn:hover{background:var(--bg2);border-color:var(--text3);color:var(--text)}
+.btn-primary{background:var(--accent);color:var(--accent-inv);border-color:var(--accent);font-weight:500}
+.btn-primary:hover{opacity:.85;color:var(--accent-inv)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text3);font-family:var(--mono)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent);animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 8%,transparent)}}
+
+/* Sections */
+section{padding:4rem 0 1rem}
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* About */
+.about-text{font-family:var(--serif);font-size:1.25rem;font-weight:400;line-height:1.7;color:var(--text2);margin-bottom:2rem}
+.about-text strong{color:var(--text);font-weight:400}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:2rem}
+.about-cell{background:var(--bg);padding:1rem 1.25rem}
+.about-cell-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem}
+.about-cell-val{font-size:14px;color:var(--text);font-weight:500}
+
+/* Skills */
+.skill-groups{display:flex;flex-direction:column;gap:1.75rem}
+.skill-group-label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:5px 12px;border-radius:5px;background:var(--bg2);color:var(--text2);border:1px solid var(--border);font-family:var(--sans);font-weight:400;letter-spacing:.01em;transition:all .15s}
+.tag:hover{border-color:var(--border2);color:var(--text)}
+.tag-ai{background:color-mix(in srgb,#3572A5 8%,var(--bg));border-color:color-mix(in srgb,#3572A5 20%,var(--border));color:color-mix(in srgb,#3572A5 80%,var(--text))}
+
+/* Projects */
+#projects-grid{display:flex;flex-direction:column;gap:.75rem;margin-top:0}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:border-color .2s,background .2s;cursor:pointer;display:block}
+.proj-card:hover{border-color:var(--border2);background:var(--bg2)}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
+.proj-name{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text)}
+.proj-arrow{font-size:14px;color:var(--text3);transition:transform .2s}
+.proj-card:hover .proj-arrow{transform:translate(2px,-2px);color:var(--text)}
+.proj-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:.875rem;font-weight:300}
+.proj-footer{display:flex;align-items:center;gap:1rem}
+.proj-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.lang-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.proj-stars{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.proj-loading{text-align:center;padding:2rem;font-family:var(--mono);font-size:12px;color:var(--text3)}
+.proj-skeleton{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;height:110px;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+.proj-error{font-family:var(--mono);font-size:12px;color:var(--text3);padding:1.5rem;border:1px dashed var(--border);border-radius:10px;text-align:center}
+
+/* Contact */
+.contact-wrap{margin-top:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.contact-top{padding:2.5rem;border-bottom:1px solid var(--border)}
+.contact-top p{font-family:var(--serif);font-size:2rem;font-weight:400;line-height:1.2;margin-bottom:.5rem}
+.contact-top span{font-size:13px;color:var(--text3);font-weight:300}
+.contact-bottom{padding:1.25rem 2.5rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;background:var(--bg2)}
+
+footer{border-top:1px solid var(--border);margin-top:4rem;padding:1.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer p{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.04em}
+
+/* lang color map */
+.l-Python{background:#3572A5}
+.l-JavaScript{background:#f1e05a}
+.l-TypeScript{background:#2b7489}
+.l-HTML{background:#e34c26}
+.l-CSS{background:#563d7c}
+.l-default{background:#8b8b8b}
+
+@media(max-width:560px){
+  nav{padding:0 1.25rem}
+  .nav-links{display:none}
+  main{padding:0 1.25rem}
+  .hero h1{font-size:3rem}
+  .about-grid{grid-template-columns:1fr}
+  .contact-top{padding:1.75rem}
+  .contact-bottom{padding:1rem 1.75rem}
+  footer{padding:1.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">marshaale</span>
+  <div style="display:flex;align-items:center;gap:1.5rem">
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">dark</button>
+  </div>
+</nav>
+
+<main>
+  <div class="hero">
+    <p class="hero-eyebrow">developer &amp; builder</p>
+    <h1>marsha<em>ale</em></h1>
+    <p class="hero-sub">keep trying.</p>
+    <p class="hero-bio">Building with AI, ML, and modern technology from Somalia — exploring agentic systems, RAG, data science, and system design lifecycle. One commit at a time.</p>
+    <div class="hero-cta">
+      <a href="https://github.com/marshaale" target="_blank" class="btn btn-primary">↗ GitHub</a>
+      <a href="mailto:modev.404@gmail.com" class="btn">mail me</a>
+      <span class="status"><span class="dot"></span> open to opportunities</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <p class="sec-label">about</p>
+    <p class="about-text">
+      A self-driven developer from <strong>Somalia</strong>, going deep into artificial intelligence, machine learning, and modern software engineering. I learn by building — writing code, breaking things, iterating until it clicks.
+    </p>
+    <div class="about-grid">
+      <div class="about-cell">
+        <p class="about-cell-label">location</p>
+        <p class="about-cell-val">Somalia 🇸🇴</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">focus</p>
+        <p class="about-cell-val">AI / ML / Agentic</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">email</p>
+        <p class="about-cell-val" style="font-family:var(--mono);font-size:12px">modev.404@gmail.com</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">status</p>
+        <p class="about-cell-val">learning &amp; building</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="sec-label">skills</p>
+    <div class="skill-groups">
+      <div>
+        <p class="skill-group-label">AI / ML / Data</p>
+        <div class="tags">
+          <span class="tag tag-ai">Machine Learning</span>
+          <span class="tag tag-ai">Agentic Systems</span>
+          <span class="tag tag-ai">RAG</span>
+          <span class="tag tag-ai">LLMs</span>
+          <span class="tag tag-ai">Data Science</span>
+          <span class="tag tag-ai">Python</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-label">Web Development</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Laravel</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-label">Engineering</p>
+        <div class="tags">
+          <span class="tag">System Design</span>
+          <span class="tag">SDLC</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="sec-label">projects</p>
+    <div id="projects-grid">
+      <div class="proj-skeleton"></div>
+      <div class="proj-skeleton" style="height:90px;opacity:.6"></div>
+      <div class="proj-skeleton" style="height:90px;opacity:.3"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="sec-label">contact</p>
+    <div class="contact-wrap">
+      <div class="contact-top">
+        <p>Let's connect.</p>
+        <span>open to collaborations, projects &amp; opportunities</span>
+      </div>
+      <div class="contact-bottom">
+        <a href="mailto:modev.404@gmail.com" class="btn btn-primary">send email ↗</a>
+        <a href="https://github.com/marshaale" target="_blank" class="btn">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>marshaale · Somalia 🇸🇴</p>
+  <p>built with intention</p>
+</footer>
+
+<script>
+const LANG_COLORS={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#2b7489',HTML:'#e34c26',CSS:'#563d7c',Shell:'#89e051',Jupyter:'#DA5B0B'};
+
+async function loadProjects(){
+  const grid=document.getElementById('projects-grid');
+  try{
+    const r=await fetch('https://api.github.com/users/marshaale/repos?sort=updated&per_page=20');
+    if(!r.ok)throw new Error('fetch failed');
+    const repos=await r.json();
+    const public_repos=repos.filter(r=>!r.fork||r.stargazers_count>0).sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.updated_at)-new Date(a.updated_at));
+    if(!public_repos.length){grid.innerHTML='<p class="proj-error">No public repositories found.</p>';return}
+    grid.innerHTML=public_repos.map(repo=>{
+      const lang=repo.language||'';
+      const color=LANG_COLORS[lang]||'#8b8b8b';
+      const desc=repo.description||'No description yet.';
+      const stars=repo.stargazers_count;
+      const updated=new Date(repo.updated_at).toLocaleDateString('en',{month:'short',year:'numeric'});
+      return `<a class="proj-card" href="${repo.html_url}" target="_blank">
+        <div class="proj-top">
+          <span class="proj-name">${repo.name}</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <p class="proj-desc">${desc}</p>
+        <div class="proj-footer">
+          ${lang?`<span class="proj-lang"><span class="lang-dot" style="background:${color}"></span>${lang}</span>`:''}
+          ${stars?`<span class="proj-stars">★ ${stars}</span>`:''}
+          <span class="proj-stars" style="margin-left:auto">updated ${updated}</span>
+        </div>
+      </a>`;
+    }).join('');
+  }catch(e){
+    grid.innerHTML=`<div class="proj-error">
+      <p style="margin-bottom:.5rem">Could not load repositories automatically.</p>
+      <a href="https://github.com/marshaale?tab=repositories" target="_blank" class="btn" style="display:inline-flex;margin:auto">View on GitHub ↗</a>
+    </div>`;
+  }
+}
+
+loadProjects();
+
+let isDark=false;
+function applyTheme(){
+  document.body.classList.toggle('dark',isDark);
+  document.getElementById('themeBtn').textContent=isDark?'light':'dark';
+}
+function toggleTheme(){isDark=!isDark;applyTheme()}
+
+if(window.matchMedia('(prefers-color-scheme: dark)').matches){isDark=true;applyTheme()}
+</script>
+</body>
+</html>
